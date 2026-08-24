@@ -1,0 +1,1 @@
+const a={"layout-page":"zmua-layout-page","layout-title":"zmua-layout-title","layout-desc":"zmua-layout-desc","layout-full-width":"zmua-layout-full-width","layout-main-width":"zmua-layout-main-width","is-wide":"zmua-is-wide","is-md":"zmua-is-md"};export{a as l};

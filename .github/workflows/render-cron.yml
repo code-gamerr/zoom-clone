@@ -1,0 +1,30 @@
+# Keep Render free web service awake + run session cleanup.
+# Requires repo secrets: RENDER_API_URL, CRON_SECRET
+
+name: render-cron
+
+on:
+  schedule:
+    # Every 10 minutes
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-and-cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping API
+        env:
+          API_URL: ${{ secrets.RENDER_API_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${API_URL:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            echo "Set RENDER_API_URL and CRON_SECRET repo secrets first."
+            exit 0
+          fi
+          BASE="${API_URL%/}"
+          curl -fsS -H "X-Cron-Secret: ${CRON_SECRET}" "${BASE}/api/cron/ping"
+          echo
+          curl -fsS -X POST -H "X-Cron-Secret: ${CRON_SECRET}" "${BASE}/api/cron/cleanup"
+          echo

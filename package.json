@@ -1,0 +1,25 @@
+{
+  "name": "zoom-meeting-clone",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w zoom-clone-frontend",
+    "dev:server": "cd backend && python -m uvicorn app.main:app --host 127.0.0.1 --port 8787 --reload",
+    "dev:all": "concurrently -k \"npm run dev:server\" \"npm run dev\"",
+    "build": "npm run build -w zoom-clone-frontend",
+    "start": "npm run start -w zoom-clone-frontend",
+    "start:server": "cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port 8787",
+    "start:all": "concurrently -k \"npm run start:server\" \"npm run start\"",
+    "preview": "npm run start -w zoom-clone-frontend",
+    "typecheck": "npm run typecheck -w zoom-clone-frontend",
+    "lint": "npm run lint -w zoom-clone-frontend",
+    "test:server": "cd backend && python -m pytest -q",
+    "test:e2e": "npm run test:e2e -w zoom-clone-frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.4"
+  }
+}

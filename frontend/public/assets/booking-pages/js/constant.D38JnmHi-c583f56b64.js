@@ -1,0 +1,1 @@
+import{i as o}from"./app.MTxIhVT3.js";const e={superLabel:"1",teacherLabel:"2",otherLabel:"3"},a="cnsignup",c="signup",n={sso:"SSO",google:"Google",facebook:"Facebook",apple:"Apple",microsoft:"Microsoft"},t="in",l=!o&&!1,p=" ";export{a as C,t as I,n as M,p as N,e as O,c as S,l as e};

@@ -1,0 +1,43 @@
+# Dependencies / build
+node_modules
+frontend/node_modules
+frontend/dist
+frontend/dist-ssr
+frontend/.next
+.next
+*.tsbuildinfo
+dist
+dist-ssr
+*.local
+.vite
+frontend/.vite
+
+# Secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+
+# OS / editor
+.DS_Store
+.idea
+.vscode
+
+# Test / Playwright
+playwright-report
+test-results
+frontend/playwright-report
+frontend/test-results
+.playwright-mcp
+
+# Backend
+backend/data/
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Scratch
+.bridge/

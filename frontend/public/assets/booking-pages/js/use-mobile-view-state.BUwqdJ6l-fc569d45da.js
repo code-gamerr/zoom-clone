@@ -1,0 +1,1 @@
+import{m as a,O as n,Q as l}from"./router-guards.Bj-7IAmb.js";import{i as u}from"./app.MTxIhVT3.js";import{q as c,c as i,aj as m}from"./framework.CUTB018k.js";function C(e){const s=c(a,void 0),t=i(()=>e&&!l(e.isClient)?m(e.isClient):s),o=n("(max-width: 1023px)");return{isMobileView:i(()=>!t.value&&(u||o.value))}}export{C as u};

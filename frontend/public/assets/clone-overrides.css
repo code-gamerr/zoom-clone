@@ -1,0 +1,278 @@
+/* Clone parity overrides — fonts, spacing, harvested-media fixes (SOURCE: live zoom.com, 2026-08). */
+
+@font-face {
+  font-family: "Almaden Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/zoom/assets/fonts/almaden-sans/AlmadenSans-Regular-WebXL.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Almaden Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/zoom/assets/fonts/almaden-sans/AlmadenSans-Medium-WebXL.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Happy Face Semi Bold";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/zoom/assets/fonts/happy-face/HappyDisplay-SemiBold.woff2") format("woff2");
+}
+
+body.fonts-loaded,
+.zoom-homepage,
+.zoom-meetings-page,
+.zoom-whiteboard-page,
+.zoom-developers-page,
+body.marketplace-clone {
+  font-family: "Almaden Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Marketplace harvest: keep layout full-bleed, hide empty cookie/OT shells. */
+body.marketplace-clone {
+  background: #0b0c10 !important;
+  color: #f5f5f5;
+}
+
+body.marketplace-clone #onetrust-consent-sdk,
+body.marketplace-clone .ot-sdk-container,
+body.marketplace-clone [id^="onetrust"] {
+  display: none !important;
+}
+
+.zoom-developers-page #root {
+  min-height: 100vh;
+}
+
+/* Prevent SVG logo blow-up if Prism sizing misses a selector */
+body.marketplace-clone header svg,
+body.marketplace-clone [class*="Logo"] svg,
+body.marketplace-clone a[href="/products/developers"] svg,
+body.marketplace-clone a[href="/"] svg {
+  width: auto !important;
+  height: 20px !important;
+  max-width: 120px !important;
+}
+
+.hero .custom-swiper-slider__slide-content {
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.hero .custom-swiper-slider__slide-content:hover {
+  transform: translateY(-32px);
+  box-shadow: rgb(204, 211, 232) 0 28.8px 12.8px 0;
+}
+
+img.lazy[src]:not([src=""]):not([src^="data:"]),
+img.lazy.lazy-loaded,
+img.lazy.is-lazy-loaded,
+.fdn-zdcm-feature-accordion__placeholder img {
+  filter: blur(0) !important;
+}
+
+/* Reserve width; height follows once eager-loaded imgs decode. */
+picture[data-lazy="picture"] img,
+.fdn-image-card picture img,
+.fdn-image-card > img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Feature-tab panel videos: autoplay when hydrated (muted inline). */
+.fdn-zdcm-feature-accordion video,
+#lazy-video {
+  object-fit: cover;
+}
+
+.fdn-zdcm-feature-accordion__tabpanel:not(.fdn-zdcm-feature-accordion__tabpanel-active) video {
+  visibility: hidden;
+}
+
+/* Optimizely nav popular redesign — static fallback when SDK runs variation_b */
+body[data-ab-variation="variation_b"] .nav-main__card--popular-redesign .nav-main__card-description,
+.nav-main__card--popular-redesign .nav-main__card-description {
+  display: block;
+}
+
+/* Static OneTrust-style cookie consent stub (local clone only). */
+.clone-cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2147483646;
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+  font-family: "Almaden Sans", "Noto Sans", system-ui, sans-serif;
+}
+
+.clone-cookie-banner__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.clone-cookie-banner__text {
+  margin: 0;
+  color: #2d2d2d;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 760px;
+}
+
+.clone-cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.clone-cookie-banner__actions button {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.clone-cookie-banner__customize,
+.clone-cookie-banner__reject {
+  background: #fff;
+  color: #2d2d2d;
+  border-color: #c8c8c8;
+}
+
+.clone-cookie-banner__accept {
+  background: #0b5cff;
+  color: #fff;
+}
+
+.clone-cookie-floating {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483645;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #6cc04a;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.clone-cookie-floating__icon {
+  width: 24px;
+  height: 24px;
+  background: center / contain no-repeat url("/assets/zoom/assets/zoommedia/privacyoptions.png");
+}
+
+.clone-cookie-preferences {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.clone-cookie-preferences[hidden] {
+  display: none;
+}
+
+.clone-cookie-preferences__dialog {
+  position: relative;
+  width: min(100%, 520px);
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.clone-cookie-preferences__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #666;
+}
+
+.clone-cookie-preferences__title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #2d2d2d;
+}
+
+.clone-cookie-preferences__text {
+  margin: 0 0 20px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.clone-cookie-preferences__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.clone-cookie-preferences__actions button {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #c8c8c8;
+  background: #fff;
+}
+
+.clone-cookie-preferences__accept {
+  background: #0b5cff !important;
+  border-color: #0b5cff !important;
+  color: #fff;
+}
+
+body.clone-cookie-panel-open {
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .clone-cookie-banner__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .clone-cookie-banner__actions {
+    justify-content: stretch;
+  }
+
+  .clone-cookie-banner__actions button {
+    flex: 1 1 auto;
+  }
+}

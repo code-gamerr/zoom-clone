@@ -1,0 +1,50 @@
+# Render Blueprint — FastAPI backend + keep-alive cron
+# Deploy: https://dashboard.render.com/blueprint/new?repo=https://github.com/Arnav112-l/zzom
+
+services:
+  - type: web
+    name: zoom-meeting-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "8787"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: CORS_ORIGINS_CSV
+        sync: false
+      - key: CRON_SECRET
+        generateValue: true
+
+  # Hits /api/cron/ping every 10 minutes so free web service stays warm,
+  # and cleans expired sessions.
+  - type: cron
+    name: zoom-meeting-cron
+    runtime: python
+    plan: starter
+    region: oregon
+    schedule: "*/10 * * * *"
+    buildCommand: "pip install httpx"
+    startCommand: >-
+      python -c "import os,httpx; host=os.environ['API_URL'].rstrip('/');
+      u=host if host.startswith('http') else 'https://'+host; s=os.environ['CRON_SECRET'];
+      h={'X-Cron-Secret':s};
+      print('ping', httpx.get(u+'/api/cron/ping',headers=h,timeout=30).status_code);
+      print('cleanup', httpx.post(u+'/api/cron/cleanup',headers=h,timeout=60).json())"
+    envVars:
+      - key: API_URL
+        fromService:
+          name: zoom-meeting-api
+          type: web
+          property: host
+      - key: CRON_SECRET
+        fromService:
+          name: zoom-meeting-api
+          type: web
+          envVarKey: CRON_SECRET
