@@ -13,7 +13,8 @@ import httpProxy from "http-proxy";
 const dev = process.argv.includes("--dev");
 const hostname = process.env.HOST ?? "0.0.0.0";
 const port = Number(process.env.PORT ?? 5173);
-const backend = process.env.BACKEND_URL ?? "http://127.0.0.1:8787";
+const backendRaw = process.env.BACKEND_URL ?? "http://127.0.0.1:8787";
+const backend = backendRaw.startsWith("http") ? backendRaw : `https://${backendRaw}`;
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(rootDir, "public");
 
