@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <circle cx="30" cy="30" r="24" fill="#0E72ED"/>
+  <text x="30" y="43" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">V</text>
+  <text x="65" y="43" font-size="32" fill="#232333" font-family="sans-serif" font-weight="600">VideoMeet</text>
+</svg>

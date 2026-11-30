@@ -1,1 +1,0 @@
-import{i as s}from"./app.MTxIhVT3.js";import{J as e,Q as i}from"./router-guards.Bj-7IAmb.js";import{_ as t}from"./loading.7zixon7S.js";import{ao as a}from"./framework.CUTB018k.js";const f=t;function r(n){e(n)&&(n={loader:n});const o={loadingComponent:f,...n};return s&&i(o.delay)&&(o.delay=0),i(o.suspensible)&&o.loadingComponent&&(o.suspensible=!1),a(o)}export{r as d};

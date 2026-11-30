@@ -3,8 +3,8 @@ import AppErrorBoundary from "@/components/AppErrorBoundary";
 import "@/styles/tokens.css";
 
 export const metadata: Metadata = {
-  title: "Zoom",
-  icons: { icon: "/assets/zoom/favicon.ico" },
+  title: "VideoMeet - Video Conferencing",
+  icons: { icon: "/favicon.ico" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

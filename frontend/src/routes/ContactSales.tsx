@@ -1,109 +1,31 @@
-"use client";
-
-import { useLayoutEffect, useMemo } from "react";
-import contactSalesMarkup from "@/markup/contact-sales.html";
-import { useZoomMarketingInit } from "@/hooks/useZoomMarketingInit";
-import { useZoomMarketingLinks } from "@/hooks/useZoomMarketingLinks";
-
-type PageMeta = {
-  title: string;
-  bodyClass: string;
-  styles: string[];
-  html: string;
-};
-
-const PRODUCT_HREF_FIXES: [RegExp, string][] = [
-  [/href="\/products\/chat"/g, 'href="/products/team-chat"'],
-  [/href="\/products\/phone"/g, 'href="/products/voip-phone"'],
-  [/href="\/products\/mail-calendar"/g, 'href="/products/email-calendar"'],
-  [/href="\/products\/ai-assistant"/g, 'href="/products/zoommate"'],
-  [/href="\/en\/contact\/contact-sales\/?"/g, 'href="/contact-sales"'],
-  [/href="\/en\/contact\/?"/g, 'href="/contact-sales"'],
-  [/href="\/en\/products\/([^"/?#]+)\/?"/g, 'href="/products/$1"'],
-];
-
-function parseMarkup(raw: string): PageMeta {
-  const title =
-    raw.match(/<!-- zoom-contact-sales-title:([^>]*) -->/)?.[1]?.trim() ||
-    "Contact Sales | Zoom";
-  const bodyClass =
-    raw.match(/<!-- zoom-contact-sales-body-class:([^>]*) -->/)?.[1]?.trim() || "fonts-loaded";
-  let styles: string[] = [];
-  const stylesMatch = raw.match(/<!-- zoom-contact-sales-styles:(\[[\s\S]*?\]) -->/);
-  if (stylesMatch) {
-    try {
-      styles = JSON.parse(stylesMatch[1]) as string[];
-    } catch {
-      styles = [];
-    }
-  }
-  if (styles.length === 0) {
-    styles = [
-      "/assets/contact-sales/css/main.v1.css",
-      "/assets/contact-sales/css/2735.v1.css",
-    ];
-  }
-
-  let html = raw
-    .replace(/<!-- zoom-contact-sales-title:[^>]* -->\n?/g, "")
-    .replace(/<!-- zoom-contact-sales-body-class:[^>]* -->\n?/g, "")
-    .replace(/<!-- zoom-contact-sales-styles:\[[\s\S]*?\] -->\n?/g, "");
-
-  for (const [re, to] of PRODUCT_HREF_FIXES) {
-    html = html.replace(re, to);
-  }
-
-  return { title, bodyClass, styles, html };
-}
-
-function usePageChrome(meta: PageMeta) {
-  useLayoutEffect(() => {
-    const previousTitle = document.title;
-    const previousBodyClass = document.body.className;
-    const previousBodyAttr = document.body.getAttribute("data-layer-site");
-    const previousOverflow = document.body.style.overflow;
-
-    document.title = meta.title;
-    document.body.className = `${meta.bodyClass} fonts-loaded`.trim();
-    document.body.setAttribute("data-layer-site", "");
-    document.body.setAttribute("data-lazy-images", "true");
-    document.body.style.overflow = "hidden auto";
-
-    const hrefs = [...meta.styles, "/assets/clone-overrides.css"];
-    const links = hrefs.map((href) => {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = href;
-      if (href.includes("main")) link.media = "screen,print";
-      link.dataset.zoomContactSales = "true";
-      document.head.appendChild(link);
-      return link;
-    });
-
-    return () => {
-      links.forEach((link) => link.remove());
-      document.title = previousTitle;
-      document.body.className = previousBodyClass;
-      if (previousBodyAttr == null) document.body.removeAttribute("data-layer-site");
-      else document.body.setAttribute("data-layer-site", previousBodyAttr);
-      document.body.removeAttribute("data-lazy-images");
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [meta]);
-}
+import Link from "next/link";
 
 export default function ContactSales() {
-  const meta = useMemo(() => parseMarkup(contactSalesMarkup), []);
-  usePageChrome(meta);
-  useZoomMarketingLinks();
-
-  useZoomMarketingInit();
-
   return (
-    <div
-      className="zoom-contact-sales-page"
-      style={{ display: "contents" }}
-      dangerouslySetInnerHTML={{ __html: meta.html }}
-    />
+    <div className="min-h-full bg-gradient-to-br from-blue-50 to-indigo-100">
+      <header className="flex h-16 items-center justify-between px-6 md:px-10 bg-white/80 backdrop-blur-sm shadow-sm">
+        <Link href="/" className="inline-flex items-center gap-2">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600">
+            <span className="text-2xl font-bold text-white">V</span>
+          </div>
+          <span className="text-xl font-semibold text-gray-900">VideoMeet</span>
+        </Link>
+      </header>
+
+      <main className="px-6 py-16">
+        <div className="mx-auto max-w-2xl text-center">
+          <h1 className="mb-6 text-4xl font-bold text-gray-900">Contact Us</h1>
+          <p className="mb-8 text-xl text-gray-700">
+            This is an open-source demo project for educational purposes.
+          </p>
+          <Link
+            href="/"
+            className="inline-block rounded-lg bg-blue-600 px-8 py-3 text-white hover:bg-blue-700"
+          >
+            Back to Home
+          </Link>
+        </div>
+      </main>
+    </div>
   );
 }
