@@ -1,1 +1,0 @@
-const E="zmua-module-bridge",s="*",a="app",o="bridge",R="module-bridge-ready",e="handshake:request",_="handshake:reply",t="request",T="response",n="xhr",O="xhr:abort",r="get:cookie-domain",N={ECONNABORTED:"ECONNABORTED",ERR_NETWORK:"ERR_NETWORK",ETIMEDOUT:"ETIMEDOUT"};export{E as C,r as N,a as S,T,N as X,s as a,t as b,o as c,n as d,O as e,R as f,e as g,_ as h};

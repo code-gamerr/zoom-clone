@@ -1,37 +1,40 @@
-# Render Blueprint — full stack (UI + API) + GitHub Actions cron (free)
-# Deploy: https://dashboard.render.com/blueprint/new?repo=https://github.com/Arnav112-l/zzom
-
 services:
   - type: web
-    name: zoom-meeting-api
-    runtime: docker
+    name: videomeet-backend
+    runtime: python
     plan: free
-    region: oregon
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
-    healthCheckPath: /api/health
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
-      - key: HOST
-        value: "0.0.0.0"
-      - key: PORT
-        value: "8787"
+      - key: DATABASE_URL
+        value: file:./local.db
+      - key: CORS_ORIGINS_CSV
+        sync: false
       - key: COOKIE_SECURE
-        value: "true"
+        value: true
       - key: CRON_SECRET
         generateValue: true
+    disk:
+      name: videomeet-data
+      mountPath: /opt/render/project/src/backend
+      sizeGB: 1
 
-  - type: web
-    name: zoom-meeting-web
-    runtime: docker
-    plan: free
-    region: oregon
-    dockerfilePath: ./frontend/Dockerfile
-    dockerContext: .
+  - type: cron
+    name: videomeet-cron
+    runtime: python
+    schedule: "*/10 * * * *"
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: |
+      curl -f "${RENDER_EXTERNAL_URL}/api/cron/ping?secret=${CRON_SECRET}" && \
+      curl -f "${RENDER_EXTERNAL_URL}/api/cron/cleanup?secret=${CRON_SECRET}"
     envVars:
-      - key: HOST
-        value: "0.0.0.0"
-      - key: BACKEND_URL
+      - key: RENDER_EXTERNAL_URL
         fromService:
-          name: zoom-meeting-api
           type: web
+          name: videomeet-backend
           property: host
+      - key: CRON_SECRET
+        fromService:
+          type: web
+          name: videomeet-backend
+          envVarKey: CRON_SECRET

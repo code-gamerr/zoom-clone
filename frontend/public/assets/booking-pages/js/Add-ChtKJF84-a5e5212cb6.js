@@ -1,1 +1,0 @@
-import{aX as r,c as s,j as e}from"./index-Dr76Vvnu.js";function n(){const{data:t,isError:a}=r();return a||t?.value===!0}const u=s(e.jsx("path",{d:"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"}),"Add");export{u as A,n as u};
